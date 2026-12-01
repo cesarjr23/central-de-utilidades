@@ -29,6 +29,28 @@ Simula o crescimento de um investimento ao longo do tempo, considerando capital 
 
 Calcula o valor individual de uma despesa compartilhada entre várias pessoas.
 
+## Demonstração da aplicação
+
+### Página inicial
+
+![Página inicial](screenshots/desktop.png)
+
+### Ferramentas disponíveis
+
+| Calculadora de Descontos | Calculadora de Parcelas |
+| :---: | :---: |
+| ![Descontos](screenshots/descontos.png) | ![Parcelas](screenshots/parcelas.png) |
+
+| Simulador de Investimentos | Divisor de Despesas |
+| :---: | :---: |
+| ![Investimentos](screenshots/investimentos.png) | ![Despesas](screenshots/despesas.png) |
+
+### Versão mobile
+
+<p align="center">
+  <img src="screenshots/mobile.png" width="300" alt="Versão mobile da aplicação">
+</p>
+
 ## Tecnologias utilizadas
 
 - HTML5
