@@ -7,7 +7,9 @@ O projeto foi desenvolvido como atividade acadêmica do curso Técnico em Inform
 
 ## Acesse a aplicação
 
-Em breve, disponível através do GitHub Pages.
+A Central de Utilidades está disponível online através do GitHub Pages.
+
+[Acessar Central de Utilidades](https://cesarjr23.github.io/central-de-utilidades/)
 
 ## Funcionalidades
 
