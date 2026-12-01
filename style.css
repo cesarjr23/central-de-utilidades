@@ -1,0 +1,559 @@
+:root {
+    --cor-primaria: #205C46;
+    --cor-secundaria: #398467;
+    --cor-fundo: #F4F6F4;
+    --cor-superficie: #FFFFFF;
+    --cor-texto: #202C26;
+    --cor-texto-secundario: #59675E;
+    --cor-borda: #DFE5DF;
+
+    --fonte-principal: 'Inter', sans-serif;
+
+    --raio-card: 20px;
+    --raio-botao: 12px;
+    --raio-input: 8px;
+}
+
+/* CONFIGURAÇÕES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fonte-principal);
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--cor-secundaria);
+    outline-offset: 4px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* CABEÇALHO */
+.cabecalho {
+    background-color: var(--cor-primaria);
+    color: var(--cor-superficie);
+
+    text-align: center;
+    padding: 40px 24px;
+}
+
+.cabecalho h1 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.cabecalho p {
+    max-width: 850px;
+    margin: 0 auto;
+
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.7;
+
+    color: #E2EEE8;
+}
+
+
+/* CONTEÚDO PRINCIPAL */
+.container {
+    width: 100%;
+    max-width: 1280px;
+
+    margin: 0 auto;
+    padding: 60px 40px;
+
+    flex: 1;
+}
+
+
+/* FERRAMENTAS */
+.ferramentas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+}
+
+
+/* CARDS */
+.card {
+    background-color: var(--cor-superficie);
+
+    min-height: 230px;
+    padding: 32px;
+
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-card);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    box-shadow: 0 4px 12px rgba(32, 44, 38, 0.05);
+
+    transition:
+        box-shadow 0.2s ease,
+        transform 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+
+    border-color: #B7C9BF;
+
+    box-shadow: 0 8px 24px rgba(32, 44, 38, 0.09);
+}
+
+.card h2 {
+    font-size: 24px;
+    font-weight: 600;
+
+    margin-bottom: 16px;
+}
+
+.card p {
+    max-width: 440px;
+
+    font-size: 15px;
+    line-height: 1.6;
+
+    color: var(--cor-texto-secundario);
+
+    margin-bottom: 24px;
+}
+
+
+/* BOTOÕES */
+.card button,
+.btn-calcular {
+    background-color: var(--cor-primaria);
+    color: var(--cor-superficie);
+
+    border: none;
+    border-radius: var(--raio-botao);
+
+    padding: 12px 24px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.card button {
+    margin-top: auto;
+}
+
+.card button:hover,
+.btn-calcular:hover {
+    background-color: var(--cor-secundaria);
+}
+
+.card button:active,
+.btn-calcular:active {
+    transform: scale(0.98);
+}
+
+
+/* RODAPÉ */
+.rodape {
+    text-align: center;
+
+    padding: 24px;
+
+    border-top: 1px solid var(--cor-borda);
+}
+
+.rodape p {
+    font-size: 14px;
+    font-weight: 500;
+
+    color: var(--cor-texto-secundario);
+
+    margin-bottom: 16px;
+}
+
+.redes-sociais {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 24px;
+}
+
+.redes-sociais a {
+    display: inline-flex;
+
+    font-size: 24px;
+    color: var(--cor-primaria);
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.redes-sociais a:hover {
+    color: var(--cor-secundaria);
+    transform: translateY(-2px);
+}
+
+
+/* MINI JANELAS */
+.modal {
+    position: fixed;
+    inset: 0;
+
+    background-color: rgba(15, 25, 20, 0.65);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    z-index: 1000;
+}
+
+.modal-conteudo {
+    position: relative;
+
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background-color: var(--cor-superficie);
+
+    padding: 40px;
+
+    border-radius: var(--raio-card);
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.modal-conteudo h2 {
+    font-size: 26px;
+    font-weight: 600;
+
+    text-align: center;
+
+    margin-top: 16px;
+    margin-bottom: 12px;
+}
+
+.modal-conteudo > p {
+    font-size: 14px;
+    line-height: 1.6;
+
+    color: var(--cor-texto-secundario);
+
+    text-align: center;
+
+    margin-bottom: 28px;
+}
+
+
+/* BOTÃO DE FECHAMENTO DOS MODAIS */
+.fechar-modal {
+    position: absolute;
+
+    top: 16px;
+    right: 20px;
+
+    background: none;
+    border: none;
+
+    color: var(--cor-texto-secundario);
+
+    font-size: 24px;
+    line-height: 1;
+
+    transition: color 0.2s ease;
+}
+
+.fechar-modal:hover {
+    color: var(--cor-primaria);
+}
+
+
+/* CAMPOS DE ENTRADA */
+.campo {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-bottom: 20px;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.campo input {
+    width: 100%;
+    height: 48px;
+
+    padding: 12px 16px;
+
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
+
+    border: 1px solid #CBD5CE;
+    border-radius: var(--raio-input);
+
+    font-size: 16px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.campo input::placeholder {
+    color: #78857D;
+}
+
+.campo input:focus {
+    border-color: var(--cor-secundaria);
+
+    box-shadow: 0 0 0 3px rgba(57, 132, 103, 0.12);
+}
+
+
+/* BOTÃO DE CÁLCULO */
+.btn-calcular {
+    width: 100%;
+    min-height: 48px;
+
+    margin-top: 4px;
+    margin-bottom: 24px;
+
+    font-size: 15px;
+}
+
+
+/* RESULTADOS */
+.resultado {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+    background-color: var(--cor-fundo);
+
+    border-radius: var(--raio-botao);
+
+    padding: 24px 16px;
+}
+
+.resultado-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    text-align: center;
+}
+
+.resultado-item span {
+    font-size: 13px;
+    font-weight: 500;
+
+    color: var(--cor-texto-secundario);
+}
+
+.resultado-item strong {
+    font-size: 24px;
+    font-weight: 700;
+
+    color: var(--cor-primaria);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* TABLETS */
+@media (max-width: 900px) {
+
+    .container {
+        padding: 40px 24px;
+    }
+
+    .ferramentas {
+        gap: 24px;
+    }
+
+    .card {
+        padding: 24px;
+    }
+
+    .card h2 {
+        font-size: 21px;
+    }
+
+}
+
+
+/* CELULARES */
+@media (max-width: 600px) {
+
+    .cabecalho {
+        padding: 32px 20px;
+    }
+
+    .cabecalho h1 {
+        font-size: 28px;
+    }
+
+    .cabecalho p {
+        font-size: 14px;
+    }
+
+    .container {
+        padding: 32px 20px;
+    }
+
+    .ferramentas {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .card {
+        min-height: 220px;
+        padding: 24px;
+    }
+
+    .card h2 {
+        font-size: 22px;
+    }
+
+    .card p {
+        font-size: 14px;
+    }
+
+    .modal {
+        padding: 16px;
+    }
+
+    .modal-conteudo {
+        padding: 32px 20px;
+    }
+
+    .modal-conteudo h2 {
+        font-size: 22px;
+        margin-top: 24px;
+    }
+
+    .resultado {
+        padding: 20px 12px;
+        gap: 12px;
+    }
+
+    .resultado-item span {
+        font-size: 12px;
+    }
+
+    .resultado-item strong {
+        font-size: 20px;
+    }
+
+}
+
+/* TELAS MUITO PEQUENAS */
+@media (max-width: 360px) {
+
+    .resultado {
+        grid-template-columns: 1fr;
+    }
+
+    .cabecalho h1 {
+        font-size: 24px;
+    }
+
+}
+
+
+/* REDUÇÃO DE MOVIMENTO */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
+
+/* Ajuste investimentos */
+
+#modal-investimentos .modal-conteudo {
+    padding: 28px 40px;
+}
+
+#modal-investimentos .modal-conteudo > p {
+    margin-bottom: 20px;
+}
+
+#modal-investimentos .campo {
+    margin-bottom: 12px;
+    gap: 6px;
+}
+
+#modal-investimentos .campo input {
+    height: 44px;
+}
+
+#modal-investimentos .btn-calcular {
+    margin-bottom: 16px;
+}
+
+#modal-investimentos .resultado {
+    padding: 16px;
+}
+
+@media (max-width: 600px) {
+    #modal-investimentos .modal-conteudo {
+        padding: 28px 20px;
+    }
+}

@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Central de Utilidades</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <header class="cabecalho">
+
+        <h1>Central de Utilidades</h1>
+
+        <p>
+            Uma plataforma de ferramentas práticas e intuitivas para facilitar seu dia a dia.
+            Calcule descontos, simule investimentos, organize parcelas e divida despesas
+            de forma simples, rápida e eficiente.
+        </p>
+
+    </header>
+
+    <main class="container">
+
+        <section class="ferramentas" aria-label="Ferramentas disponíveis">
+
+            <article class="card">
+
+                <h2>Calculadora de Descontos</h2>
+
+                <p>
+                    Calcule o valor final de um produto após a aplicação de um desconto.
+                </p>
+
+                <button type="button" id="btn-desconto">
+                    Calcular desconto
+                </button>
+            </article>
+
+            <article class="card">
+                <h2>Calculadora de Parcelas</h2>
+
+                <p>
+                    Descubra o valor das parcelas de uma compra e organize seus pagamentos.
+                </p>
+
+                <button type="button" id="btn-parcelas">
+                    Calcular parcelas
+                </button>
+            </article>
+
+            <article class="card">
+
+                <h2>Simulador de Investimentos</h2>
+
+                <p>
+                    Simule o crescimento do seu dinheiro ao longo do tempo com juros compostos.
+                </p>
+
+                <button type="button" id="btn-investimentos">
+                    Simular investimento
+                </button>
+            </article>
+
+            <article class="card">
+
+                <h2>Divisor de Despesas</h2>
+
+                <p>
+                    Divida o valor de uma despesa igualmente entre várias pessoas.
+                </p>
+
+                <button type="button" id="btn-despesas">
+                    Dividir despesas
+                </button>
+            </article>
+        </section>
+    </main>
+
+    <footer class="rodape">
+
+        <p>Desenvolvido por: Júlio César</p>
+
+        <div class="redes-sociais">
+
+            <a href="https://github.com/cesarjr23"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub">
+
+                <i class="bi bi-github" aria-hidden="true"></i>
+
+            </a>
+
+            <a href="https://www.linkedin.com/in/júlio-césar-66a539253/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn">
+
+                <i class="bi bi-linkedin" aria-hidden="true"></i>
+
+            </a>
+        </div>
+    </footer>
+
+
+    <!-- DESCONTOS  -->
+
+    <div class="modal" id="modal-desconto" hidden>
+
+        <div class="modal-conteudo"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-desconto">
+
+            <button type="button" class="fechar-modal" aria-label="Fechar">
+                <i class="bi bi-x-circle" aria-hidden="true"></i>
+            </button>
+
+            <h2 id="titulo-desconto">Calculadora de Descontos</h2>
+
+            <p>Informe os valores abaixo para calcular o desconto.</p>
+
+            <div class="campo">
+
+                <label for="valor-original">
+                    Valor original (R$)
+                </label>
+
+                <input
+                    type="number"
+                    id="valor-original"
+                    placeholder="Ex.: 150,00"
+                    min="0"
+                    step="0.01">
+
+            </div>
+
+            <div class="campo">
+
+                <label for="percentual-desconto">
+                    Desconto (%)
+                </label>
+
+                <input
+                    type="number"
+                    id="percentual-desconto"
+                    placeholder="Ex.: 10"
+                    min="0"
+                    max="100"
+                    step="0.01">
+
+            </div>
+
+            <button type="button" class="btn-calcular" id="calcular-desconto">
+                Calcular desconto
+            </button>
+
+            <div class="resultado" aria-live="polite">
+
+                <div class="resultado-item">
+
+                    <span>Valor do desconto</span>
+
+                    <strong id="resultado-desconto">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+                <div class="resultado-item">
+
+                    <span>Valor final</span>
+
+                    <strong id="resultado-valor-final">
+                        R$ 0,00
+                    </strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- PARCELAS  -->
+
+    <div class="modal" id="modal-parcelas" hidden>
+
+        <div class="modal-conteudo"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-parcelas">
+
+            <button type="button" class="fechar-modal" aria-label="Fechar">
+                <i class="bi bi-x-circle" aria-hidden="true"></i>
+            </button>
+
+            <h2 id="titulo-parcelas">Calculadora de Parcelas</h2>
+
+            <p>Informe os dados da compra para calcular as parcelas.</p>
+
+            <div class="campo">
+
+                <label for="valor-compra">
+                    Valor da compra (R$)
+                </label>
+
+                <input
+                    type="number"
+                    id="valor-compra"
+                    placeholder="Ex.: 1200,00"
+                    min="0"
+                    step="0.01">
+
+            </div>
+
+            <div class="campo">
+
+                <label for="quantidade-parcelas">
+                    Quantidade de parcelas
+                </label>
+
+                <input
+                    type="number"
+                    id="quantidade-parcelas"
+                    placeholder="Ex.: 12"
+                    min="1"
+                    step="1">
+
+            </div>
+
+            <div class="campo">
+
+                <label for="juros-parcelas">
+                    Taxa de juros mensal (%)
+                </label>
+
+                <input
+                    type="number"
+                    id="juros-parcelas"
+                    placeholder="Ex.: 2"
+                    min="0"
+                    step="0.01">
+
+            </div>
+
+            <button type="button" class="btn-calcular" id="calcular-parcelas">
+                Calcular parcelas
+            </button>
+
+            <div class="resultado" aria-live="polite">
+
+                <div class="resultado-item">
+
+                    <span>Valor da parcela</span>
+
+                    <strong id="resultado-parcela">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+                <div class="resultado-item">
+
+                    <span>Valor total</span>
+
+                    <strong id="resultado-total-compra">
+                        R$ 0,00
+                    </strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- INVESTIMENTOS -->
+
+    <div class="modal" id="modal-investimentos" hidden>
+
+        <div class="modal-conteudo"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-investimentos">
+
+            <button type="button" class="fechar-modal" aria-label="Fechar">
+                <i class="bi bi-x-circle" aria-hidden="true"></i>
+            </button>
+
+            <h2 id="titulo-investimentos">Simulador de Investimentos</h2>
+
+            <p>Simule o crescimento do seu dinheiro com juros compostos.</p>
+
+            <div class="campo">
+
+                <label for="valor-inicial">
+                    Valor inicial (R$)
+                </label>
+
+                <input
+                    type="number"
+                    id="valor-inicial"
+                    placeholder="Ex.: 1200,00"
+                    min="0"
+                    step="0.01">
+
+            </div>
+
+            <div class="campo">
+
+                <label for="aporte-mensal">
+                    Aporte mensal (R$)
+                </label>
+
+                <input
+                    type="number"
+                    id="aporte-mensal"
+                    placeholder="Ex.: 200,00"
+                    min="0"
+                    step="0.01">
+
+            </div>
+
+            <div class="campo">
+
+                <label for="taxa-rendimento">
+                    Taxa de rendimento mensal (%)
+                </label>
+
+                <input
+                    type="number"
+                    id="taxa-rendimento"
+                    placeholder="Ex.: 1"
+                    min="0"
+                    step="0.01">
+
+            </div>
+
+            <div class="campo">
+
+                <label for="periodo-investimento">
+                    Período (meses)
+                </label>
+
+                <input
+                    type="number"
+                    id="periodo-investimento"
+                    placeholder="Ex.: 12"
+                    min="1"
+                    step="1">
+
+            </div>
+
+            <button type="button" class="btn-calcular" id="calcular-investimentos">
+                Simular investimento
+            </button>
+
+            <div class="resultado" aria-live="polite">
+
+                <div class="resultado-item">
+
+                    <span>Total investido</span>
+
+                    <strong id="resultado-total-investido">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+                <div class="resultado-item">
+
+                    <span>Valor acumulado</span>
+
+                    <strong id="resultado-valor-acumulado">
+                        R$ 0,00
+                    </strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- DESPESAS -->
+
+    <div class="modal" id="modal-despesas" hidden>
+
+        <div class="modal-conteudo"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-despesas">
+
+            <button type="button" class="fechar-modal" aria-label="Fechar">
+                <i class="bi bi-x-circle" aria-hidden="true"></i>
+            </button>
+
+            <h2 id="titulo-despesas">Divisor de Despesas</h2>
+
+            <p>Informe o valor da despesa e a quantidade de pessoas.</p>
+
+            <div class="campo">
+
+                <label for="valor-despesa">
+                    Valor total da despesa (R$)
+                </label>
+
+                <input
+                    type="number"
+                    id="valor-despesa"
+                    placeholder="Ex.: 350,00"
+                    min="0"
+                    step="0.01">
+
+            </div>
+
+            <div class="campo">
+
+                <label for="quantidade-pessoas">
+                    Quantidade de pessoas
+                </label>
+
+                <input
+                    type="number"
+                    id="quantidade-pessoas"
+                    placeholder="Ex.: 5"
+                    min="1"
+                    step="1">
+
+            </div>
+
+            <button type="button" class="btn-calcular" id="calcular-despesas">
+                Dividir despesas
+            </button>
+
+            <div class="resultado" aria-live="polite">
+
+                <div class="resultado-item">
+
+                    <span>Valor total</span>
+
+                    <strong id="resultado-total-despesa">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+                <div class="resultado-item">
+
+                    <span>Valor por pessoa</span>
+
+                    <strong id="resultado-valor-pessoa">
+                        R$ 0,00
+                    </strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
